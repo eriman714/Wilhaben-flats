@@ -22,7 +22,7 @@ VIENNA_TZ = ZoneInfo("Europe/Vienna")
 DEFAULT_URL = (
     BASE + "/iad/immobilien/mietwohnungen/mietwohnung-angebote"
     "?sfId=e0d2945e-a04e-4d51-9c0c-6afd9d3a4fab&parent_areaid=900&areaId=117244"
-    "&rows=60&sort=1&isNavigation=true&ESTATE_PREFERENCE=15"
+    "&rows=200&sort=1&isNavigation=true&ESTATE_PREFERENCE=15"
     "&PRICE_TO=1100&ESTATE_SIZE/LIVING_AREA_FROM=45"
 )
 
