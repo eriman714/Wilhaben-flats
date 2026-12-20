@@ -31,17 +31,19 @@ def env(name, default):
     v = os.environ.get(name, "")
     return v.strip() if v.strip() else default
 
-
 TOKEN = env("TELEGRAM_BOT_TOKEN", "")
 CHAT_ID = env("TELEGRAM_CHAT_ID", "")
 WATCH_URLS = [u.strip() for u in env("WATCH_URLS", DEFAULT_URL).split(",") if u.strip()]
 ERROR_ALERT_AFTER = int(env("ERROR_ALERT_AFTER", "3"))
 LOOP_SECONDS = int(env("LOOP_SECONDS", "0"))
-MAX_RUNTIME_SECONDS = int(env("MAX_RUNTIME_SECONDS", "21000"))   # ~5 год 50 хв
-NOTIFY_EXISTING = TRUE("NOTIFY_EXISTING_ON_FIRST_RUN", "0") == "1"
+MAX_RUNTIME_SECONDS = int(env("MAX_RUNTIME_SECONDS", "21000"))
+
+NOTIFY_EXISTING = env("NOTIFY_EXISTING_ON_FIRST_RUN", "1") == "1"
+
 MAX_PRICE = float(env("MAX_PRICE", "1100"))
 MIN_AREA = float(env("MIN_AREA", "45"))
 MAX_PER_CYCLE = int(env("MAX_PER_CYCLE", "0"))
+
 PAGE_MARKERS = [m.lower() for m in env("PAGE_MARKERS", "willhaben|__next_data__").split("|")]
 
 HEADERS = {
