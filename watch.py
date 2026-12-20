@@ -42,7 +42,7 @@ NOTIFY_EXISTING = env("NOTIFY_EXISTING_ON_FIRST_RUN", "1") == "1"
 
 MAX_PRICE = float(env("MAX_PRICE", "1100"))
 MIN_AREA = float(env("MIN_AREA", "45"))
-MAX_PER_CYCLE = int(env("MAX_PER_CYCLE", "0"))
+MAX_PER_CYCLE = int(env("MAX_PER_CYCLE", "200"))
 
 PAGE_MARKERS = [m.lower() for m in env("PAGE_MARKERS", "willhaben|__next_data__").split("|")]
 
