@@ -1,3 +1,4 @@
+
 name: willhaben-flat-watch
 
 on:
@@ -13,6 +14,7 @@ jobs:
   watch:
     runs-on: ubuntu-latest
     timeout-minutes: 360
+
     steps:
       - uses: actions/checkout@v5
 
@@ -27,9 +29,9 @@ jobs:
         uses: actions/cache@v5
         with:
           path: state_flat.json
-          key: state-flat-${{ github.run_id }}
+          key: state-flat-v2-${{ github.run_id }}
           restore-keys: |
-            state-flat-
+            state-flat-v2-
 
       - name: Run watcher
         env:
@@ -37,5 +39,6 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           LOOP_SECONDS: "300"
           MAX_RUNTIME_SECONDS: "21000"
-          NOTIFY_EXISTING_ON_FIRST_RUN: "0"
+          NOTIFY_EXISTING_ON_FIRST_RUN: "1"
+          MAX_PER_CYCLE: "200"
         run: python watch.py
